@@ -1,0 +1,293 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decagon Relationships Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+            cursor: pointer;
+        }
+        
+        .image-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 999;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .color-changing {
+            transition: filter 2s ease-in-out;
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.6); }
+            100% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+        }
+        
+        .glowing {
+            animation: glow 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Decagon Relationships Table</h1>
+        <table id="relationshipsTable">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Formula</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-number="1">
+                    <td>1</td>
+                    <td>1 × 10 = 100</td>
+                    <td>Circle Jowas sa isang ikot lang na decagon</td>
+                </tr>
+                <tr data-number="2">
+                    <td>2</td>
+                    <td>2 × 10 = 20</td>
+                    <td>Isosceles or Hypotenuse, Pythagorean theorem triangle jowas sa dalawang ikot lang na decagon</td>
+                </tr>
+                <tr data-number="3">
+                    <td>3</td>
+                    <td>3 × 10 = 30</td>
+                    <td>Love Triangle jowas tatlong ikot lang na decagon</td>
+                </tr>
+                <tr data-number="4">
+                    <td>4</td>
+                    <td>4 × 10 = 40</td>
+                    <td>Quadrilateral, square, rhombus, rectangle jowas sa apat na ikot na decagon</td>
+                </tr>
+                <tr data-number="5">
+                    <td>5</td>
+                    <td>5 × 10 = 50</td>
+                    <td>Pentagon, trapezoid jowas sa limang iniikutan na decagon</td>
+                </tr>
+                <tr data-number="6">
+                    <td>6</td>
+                    <td>6 × 10 = 60</td>
+                    <td>Hexagon jowas sa anim na ikutan na decagon</td>
+                </tr>
+                <tr data-number="7">
+                    <td>7</td>
+                    <td>7 × 10 = 70</td>
+                    <td>Heptagon jowas sa pitong iniikutan na decagon</td>
+                </tr>
+                <tr data-number="8">
+                    <td>8</td>
+                    <td>8 × 10 = 80</td>
+                    <td>Octagon jowas sa walong ikot na decagon</td>
+                </tr>
+                <tr data-number="9">
+                    <td>9</td>
+                    <td>9 × 10 = 90</td>
+                    <td>Nonagon jowas sa siyam na ikot na decagon</td>
+                </tr>
+                <tr data-number="10">
+                    <td>10</td>
+                    <td>10 × 10 = 100</td>
+                    <td>Decagon jowas sa sampung mga huling iniikutan formulas ng mga decagon</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="image-container" id="imageContainer">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <img id="displayedImage" src="" alt="">
+    </div>
+
+    <script>
+        // Image sources for each number
+        const imageSources = {
+            1: 'https://picsum.photos/seed/circle/400/300.jpg',
+            2: 'https://picsum.photos/seed/triangle/400/300.jpg',
+            3: 'https://picsum.photos/seed/love-triangle/400/300.jpg',
+            4: 'https://picsum.photos/seed/quadrilateral/400/300.jpg',
+            5: 'https://picsum.photos/seed/pentagon/400/300.jpg',
+            6: 'https://picsum.photos/seed/hexagon/400/300.jpg',
+            7: 'https://picsum.photos/seed/heptagon/400/300.jpg',
+            8: 'https://picsum.photos/seed/octagon/400/300.jpg',
+            9: 'https://picsum.photos/seed/nonagon/400/300.jpg',
+            10: 'https://picsum.photos/seed/decagon/400/300.jpg'
+        };
+
+        // Get DOM elements
+        const overlay = document.getElementById('overlay');
+        const imageContainer = document.getElementById('imageContainer');
+        const displayedImage = document.getElementById('displayedImage');
+        const closeBtn = document.getElementById('closeBtn');
+        const tableRows = document.querySelectorAll('#relationshipsTable tbody tr');
+
+        // Function to show image
+        function showImage(number) {
+            displayedImage.src = imageSources[number];
+            overlay.style.display = 'block';
+            imageContainer.style.display = 'block';
+            
+            // Apply color changing effect
+            displayedImage.classList.add('color-changing');
+            
+            // Change hue every 2 seconds
+            let hue = 0;
+            const interval = setInterval(() => {
+                hue = (hue + 30) % 360; // Change hue value
+                displayedImage.style.filter = `hue-rotate(${hue}deg)`;
+            }, 2000);
+            
+            // Store interval ID to clear later
+            displayedImage.dataset.intervalId = interval;
+        }
+
+        // Close image when clicking close button or overlay
+        function closeImage() {
+            overlay.style.display = 'none';
+            imageContainer.style.display = 'none';
+            
+            // Clear the interval
+            if (displayedImage.dataset.intervalId) {
+                clearInterval(parseInt(displayedImage.dataset.intervalId));
+                delete displayedImage.dataset.intervalId;
+            }
+            
+            // Remove color changing classes
+            displayedImage.classList.remove('color-changing');
+            displayedImage.style.filter = 'none';
+        }
+
+        // Event listeners for table rows
+        tableRows.forEach(row => {
+            row.addEventListener('click', () => {
+                const number = row.getAttribute('data-number');
+                showImage(number);
+                speakText(row.cells[1].textContent + ". " + row.cells[2].textContent);
+            });
+        });
+
+        // Event listeners for closing
+        closeBtn.addEventListener('click', closeImage);
+        overlay.addEventListener('click', closeImage);
+
+        // Voice synthesis function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.8; // Slightly slower rate
+                utterance.pitch = 1; // Normal pitch
+                
+                // Speak repeatedly
+                let repeatCount = 0;
+                const maxRepeats = 3;
+                
+                utterance.onend = function() {
+                    repeatCount++;
+                    if (repeatCount < maxRepeats) {
+                        speechSynthesis.speak(utterance);
+                    }
+                };
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        }
+
+        // Add glowing effect on hover
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.classList.add('glowing');
+            });
+            
+            row.addEventListener('mouseleave', () => {
+                row.classList.remove('glowing');
+            });
+        });
+    </script>
+</body>
+</html>
